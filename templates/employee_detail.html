@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Detail</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <style>
+    body{ margin 0;
+          padding: 0;        
+          background: url("/static/employee-bg.jpg") no-repeat center center fixed;
+          background-size: cover;
+          height: 100vh;
+          font-family: Arial, sans-serif;
+}
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2 style="color:white;">Employee Details</h2>
+
+        {% if error %}
+            <p style="color: red;">{{ error }}</p>
+        {% elif employee %}
+            <table>
+                <tr><th>Employee ID</th><td>{{ employee[0] }}</td></tr>
+                <tr><th>Name</th><td>{{ employee[1] }}</td></tr>
+                <tr><th>Post</th><td>{{ employee[2] }}</td></tr>
+                <tr><th>Salary</th><td>{{ employee[3] }}</td></tr>
+            </table>
+        {% else %}
+            <p>No employee data to show.</p>
+        {% endif %}
+
+        <br>
+        <a href="/search" style="color:white;">🔙 Back to Search</a>
+        <a href="/employees"style="color:white;">📋 All Employees</a>
+    </div>
+</body>
+</html>

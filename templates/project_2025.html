@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Search Employee</title>
+    <link rel="stylesheet" href="/static/style.css">
+      
+</head>
+
+<body>
+    <ul class="menu">
+    <li><a href="/" style="color:white;
+       text-decoration:none;">Home</a></li>
+
+    <li>Services ▼
+          <div class="dropdown">
+            <ul>
+               <li class="drop_list"><a href="/add">Add Employee</a></li>
+               <li class="drop_list"><a href="/employees">View Employee</a></li>
+               <li class="drop_list"><a href="/promote_emp">Promote Employee</a></li>
+               <li class="drop_list"><a href="/delete_emp">Delete Employee</a></li>
+            </ul>
+        </div>
+    </li>
+    <li><a href="/">Industries</a></li>
+    <li><a href="/">Career</a></li>
+    <li><a href="/">Contact</a></li>
+    {% if 'username' in session %}
+      <li><a href="/logout" style="color:white; 
+        test-decoration">Logout</a></li>
+      {% else %}
+      <li><a href="/login">Login</a></li>
+    {% endif %}
+  </ul>
+  <h1> Project 2025</h1>
+  
+    <div class="container" >
+        1. XYZ <br>
+        2. ABC <br>
+        3. HTJ <br>
+        4. KFL
+    </div>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Employee</title>
+    <link rel="stylesheet" href="/static/style.css">
+
+    <style>
+        body{
+     margin: 0;
+     padding: 0;
+    background: url("/static/emp_add_body.jpg");
+    background-size: cover;     
+      background-repeat: no-repeat; 
+      background-position: center;
+      background-attachment: fixed;
+    }
+
+    .main_heding{
+        color:white;
+        text-align:center;
+      }
+      .add_emp_ {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 90vh; 
+  color:white;
+}
+.add-employee-form {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 20px;
+  border-radius: 10px;
+  color: white;
+  width:350px;
+}
+   
+   
+
+    </style>
+</head>
+<body>
+  <ul class="menu">
+    <li><a href="/" style="color:white;
+       text-decoration:none;">Home</a></li>
+
+    <li>Services ▼
+          <div class="dropdown">
+            <ul>
+               <li class="drop_list"><a href="/add">Add Employee</a></li>
+               <li class="drop_list"><a href="/employees">View Employee</a></li>
+               <li class="drop_list"><a href="/promote_emp">Promote Employee</a></li>
+               <li class="drop_list"><a href="/delete_emp">Delete Employee</a></li>
+            </ul>
+        </div>
+    </li>
+    <li><a href="/">Industries</a></li>
+    <li><a href="/">Career</a></li>
+    <li><a href="/">Contact</a></li>
+    {% if 'username' in session %}
+      <li><a href="/logout" style="color:white; 
+        test-decoration">Logout</a></li>
+      {% else %}
+      <li><a href="/login">Login</a></li>
+    {% endif %}
+  </ul>
+    <h2 class="main_heding">Add New Employee</h2>
+    <div class ="add_emp_">
+    <form method="post" class="add-employee-form">
+        <label for="id">ID:</label><input type="text" name="id" placeholder="enter emp id">
+        <label for="name">Name:</label><input type="text" name="name" placeholder="enter emp name">
+        <label for="post">Post:</label><input type="text" name="post" placeholder="enter emp post">
+        <label for="salary">Salary:</label><input type="text" name="salary" placeholder="enter emp salary">
+        <label for="address"> Address:</label><input type="text" name="Address" placeholder="Enter Address">
+        <label for="gender"> Gender:</label><input type="text" name="Gender" placeholder="Enter Gender">
+        <label for="age"> Age:</label><input type="text" name="Age" placeholder="Enter Age">
+        <br>
+        <button type="submit">Add</button>
+    </form>
+</div>
+</body>
+</html>

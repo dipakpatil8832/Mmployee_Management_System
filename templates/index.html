@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/static/style.css" />
+
+<style>
+body{
+     margin: 0;
+     padding: 0;
+    background: url("/static/home_bg.jpg");
+    background-size: cover;     
+      background-repeat: no-repeat; 
+      background-position: center;
+      background-attachment: fixed;
+}
+
+.menu {
+    margin: 0;
+    padding: 10px;
+   display: flex;
+   justify-content: space-around; 
+   align-items: center;
+   position: relative;
+   background-color: #333;
+   padding: 10px 0;
+  color:white;
+  min-width: 180px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+
+}
+ul{
+    
+     list-style-type: none;
+   background-color: #333;
+    color:white;
+}
+
+ul li{
+     
+    display: inline-block;
+    padding: 10px;
+}
+ul li:hover{
+  
+    color:white;
+}
+.dropdown{display: none;}
+
+ ul li:hover .dropdown{
+    text-decoration: none;
+      display: block;
+      position: absolute;
+      margin-left:-10px;
+      margin-top:10px;
+}
+
+.dropdown ul li {
+    display: block;
+}
+.dropdown ul{
+    margin :0;
+    padding: 0;
+}
+.dropdown li {
+  text-decoration:none;
+  color:white;
+}
+
+
+.heading{
+        text-align:center;
+        font-size: 45px;
+        margin-top: 100px;
+        color:white;
+        margin-right:70px;
+        padding-top:60px;
+        
+}
+a{
+  color:white;
+  text-decoration:none;
+}
+.content{
+ margin:0;
+  display:flex;
+  
+  justify-content: space-around; 
+  
+}
+.container{
+  margin-left:0;
+  background-color:#8aa4e8 ; 
+  padding:10px;
+  margin-top:80px;
+  margin-left:30px;
+  width: 20%;
+  height:300px;
+  border-radius: 12px;
+  box-shadow: 6px 4px 8px rgba(0, 0, 0, 0.2);
+}
+.container h2{
+  margin-top:0px;
+  text-align: center;
+
+}
+.container li{
+  margin_left:10px;
+  font-size:18px;
+}
+
+</style>
+<body>
+<ul class="menu">
+    <li><a href="/" style="color:white;
+       text-decoration:none;">Home</a></li>
+
+    <li>Services ▼
+          <div class="dropdown">
+            <ul>
+               <li class="drop_list"><a href="/add">Add Employee</a></li>
+               <li class="drop_list"><a href="/employees">View Employee</a></li>
+               <li class="drop_list"><a href="/promote_emp">Promote Employee</a></li>
+               <li class="drop_list"><a href="/delete_emp">Delete Employee</a></li>
+            </ul>
+        </div>
+    </li>
+    <li><a href="/">Industries</a></li>
+    <li><a href="/">Career</a></li>
+    <li><a href="/">Contact</a></li>
+    {% if 'username' in session %}
+      <li><a href="/logout" style="color:white; 
+        test-decoration">Logout</a></li>
+      {% else %}
+      <li><a href="/login">Login</a></li>
+    {% endif %}
+  </ul>
+
+<div class="content">
+ <div class="container">
+      <h2>Notice !</h2>
+      <li>New vacancise in IT field</li>
+      <li>Janevary to march work</li>
+      <li>Promoted Employees names list</li>
+      <li ><a href="projects_2025" style="color:black">Projects 2025</a></li>
+    
+
+ </div>
+<h1 class="heading">Welcome to Employee Management</h1>
+</div>
+</body>
+</html>

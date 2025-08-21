@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>All Employees</title>
+    <link rel="stylesheet" href="/static/style.css" />
+    <style>
+       body {
+          margin: 0;
+          padding: 0;
+          background: url("/static/employee-bg.jpg") no-repeat center center fixed;
+          background-size: cover;
+          height: 100vh;
+          font-family: Arial, sans-serif;
+}
+    </style>
+  </head>
+  <body>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for category, message in messages %}
+      <div class="flash {{ category }}">
+        {{ message }}
+      </div>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+     <ul class="menu">
+    <li><a href="/" style="color:white;
+       text-decoration:none;">Home</a></li>
+
+    <li>Services ▼
+          <div class="dropdown">
+            <ul>
+               <li class="drop_list"><a href="/add">Add Employee</a></li>
+               <li class="drop_list"><a href="/employees">View Employee</a></li>
+               <li class="drop_list"><a href="/promote_emp">Promote Employee</a></li>
+               <li class="drop_list"><a href="/delete_emp">Delete Employee</a></li>
+            </ul>
+        </div>
+    </li>
+    <li><a href="/">Industries</a></li>
+    <li><a href="/">Career</a></li>
+    <li><a href="/">Contact</a></li>
+    {% if 'username' in session %}
+      <li><a href="/logout" style="color:white; 
+        test-decoration">Logout</a></li>
+      {% else %}
+      <li><a href="/login">Login</a></li>
+    {% endif %}
+  </ul>
+      <div class="table-header">
+        <a href="/search" class="search-button">🔍 Search Employee</a>
+      </div>
+      <h2 style="display: flex; justify-content: center ; 
+                color:white;">Employee List</h2>
+      <table>
+        
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Post</th>
+          <th>Salary</th>
+          <th>Age</th>
+          <th>Address</th>
+        </tr>
+        {% for emp in employees %}
+        <tr>
+          <td>{{ emp[0] }}</td>
+          <td>{{ emp[1] }}</td>
+          <td>{{ emp[2] }}</td>
+          <td>{{ emp[3] }}</td>
+          <td>{{ emp[6] }}</td>
+          <td>{{ emp[4] }}</td>
+        </tr>
+        {% endfor %}
+      </table>
+    <script>
+  setTimeout(function() {
+    let flash = document.querySelector('.flash');
+    if (flash) {
+      flash.style.transition = "opacity 0.5s ease";
+      flash.style.opacity = "0";
+      setTimeout(() => flash.remove(), 500);
+    }
+  }, 2000); 
+  
+</script>
+  </body>
+
+</html>

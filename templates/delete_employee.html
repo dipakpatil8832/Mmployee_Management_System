@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="/static/style.css">
+  <title>Delete Employee</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f9;
+      margin: 0;
+      padding: 0;
+      background: url("/static/emp_add_body.jpg");
+      background-size: cover;     
+      background-repeat: no-repeat; 
+      background-position: center;
+      background-attachment: fixed;
+    }
+    .container {
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+      width: 400px;
+      margin: 80px auto; /* center under navbar */
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+    }
+    input {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    button {
+      margin-top: 15px;
+      width: 100%;
+      padding: 10px;
+      border: none;
+      background: #dc3545;
+      color: #fff;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #a71d2a;
+    }
+  </style>
+</head>
+<body>
+  <ul class="menu">
+    <li><a href="/" style="color:white;
+       text-decoration:none;">Home</a></li>
+
+    <li>Services ▼
+          <div class="dropdown">
+            <ul>
+               <li class="drop_list"><a href="/add">Add Employee</a></li>
+               <li class="drop_list"><a href="/employees">View Employee</a></li>
+               <li class="drop_list"><a href="/promote_emp">Promote Employee</a></li>
+               <li class="drop_list"><a href="/delete_emp">Delete Employee</a></li>
+            </ul>
+        </div>
+    </li>
+    <li><a href="/">Industries</a></li>
+    <li><a href="/">Career</a></li>
+    <li><a href="/">Contact</a></li>
+    {% if 'username' in session %}
+      <li><a href="/logout" style="color:white; 
+        test-decoration">Logout</a></li>
+      {% else %}
+      <li><a href="/login">Login</a></li>
+    {% endif %}
+  </ul>
+
+  <div class="container">
+    <h2>Delete Employee</h2>
+    <form method="POST" action="/delete_emp">
+      <label for="emp_id">Employee ID:</label>
+      <input type="text" name="emp_id" required>
+
+      <button type="submit">Delete</button>
+    </form>
+  </div>
+</body>
+</html>
